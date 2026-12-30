@@ -8,6 +8,9 @@ First24 watches your component list, sends an agent into your source code to ans
 
 Built for the Zyrelyx Global AI Hackathon, December 2026.
 
+- **Live site:** https://first24.onrender.com (a free host that sleeps when idle, so the first visit can take about a minute)
+- **Demo video:** https://youtu.be/2sZdBBiOjiE
+
 ## What it does
 
 1. **Watch.** Matches a CycloneDX, SPDX or `requirements.txt` component list against CISA's Known Exploited Vulnerabilities catalogue through OSV. Rescans every 30 minutes.

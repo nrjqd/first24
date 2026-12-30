@@ -14,7 +14,7 @@ First24 matches a product's component list against CISA's list of exploited vuln
 
 Every sentence in a draft carries a quote that plain code has found in the evidence. Sentences without one are removed. A person approves the exact text and files it. First24 never files anything.
 
-You can kill the worker in the middle of a case. A new one takes over and continues from the last finished step.
+You can kill the worker in the middle of a case. A new one takes over and continues from the last finished step. On the live site this took 21 seconds.
 
 ## How we built it
 
@@ -45,6 +45,13 @@ EUVD identifiers, severe-incident reports, and private repositories. ENISA's pla
 ## Built with
 
 python, fastapi, sqlite, claude, anthropic, javascript, osv, cisa-kev
+
+## Try it
+
+- Live site: https://first24.onrender.com. No account is needed. The free host sleeps when idle, so the first visit can take about a minute.
+- **See a recorded case** shows a real run at no cost. **Run the sample product** starts a live run, which takes about 90 seconds. Press **Kill the worker** while it runs to test recovery.
+- Live runs share a small daily budget. When it is used up, recorded cases still work. A restart of the free host clears your own cases.
+- Architecture, error handling, setup and tests: README.md and docs/ARCHITECTURE.md in the repository.
 
 ## Third-party material
 

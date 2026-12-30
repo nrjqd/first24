@@ -228,7 +228,7 @@ function progress(c) {
   // The live part changes every second. The button sits outside it, so a click or keyboard focus is never lost.
   const live = section("progress-live", [c.id, c.state, c.phase, last.seq, recent?.seq], () => h("div", {},
     h("ol", { className: "stages" }, PHASES.map(([k, n], i) => h("li", { className: i < at ? "done" : i === at ? "now" : "" }, n))),
-    recent?.type === "worker.killed" ? h("p", { className: "down" }, say(recent) + ". Nothing is lost. A new worker takes over in a few seconds.")
+    recent?.type === "worker.killed" ? h("p", { className: "down" }, say(recent) + ". Nothing is lost. A new worker takes over, usually within half a minute.")
       : recent ? h("p", { className: "back" }, say(recent) + ".") : h("p", { className: "live" }, say(last))));
   return section("progress", [c.id, c.state], () => h("section", { "aria-label": "Progress" }, live,
     c.state === "running" && h("div", { className: "row", style: "margin-top:.9rem" },
