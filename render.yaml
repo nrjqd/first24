@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: first24
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false        # typed into Render's dashboard by the owner, never stored here
+      - key: FIRST24_DAILY_USD
+        value: "3"

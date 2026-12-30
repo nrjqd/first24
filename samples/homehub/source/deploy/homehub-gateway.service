@@ -1,0 +1,12 @@
+[Unit]
+Description=HomeHub gateway
+After=network-online.target
+
+[Service]
+EnvironmentFile=/etc/homehub/hub.env
+ExecStart=/usr/bin/java -cp /opt/homehub/lib/* io.meridian.homehub.GatewayMain
+User=homehub
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

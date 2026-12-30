@@ -1,0 +1,204 @@
+{
+ "benchmark": "VEX-Bench subset: repositories under 100 MB",
+ "date": "2026-12-30",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "prompt_categories": 12,
+ "unfinished": [],
+ "investigator_alone": {
+  "cases": 17,
+  "correct": 16,
+  "accuracy": 0.941,
+  "precision": 1.0,
+  "recall": 0.833,
+  "f1": 0.909,
+  "tp": 5,
+  "fp": 0,
+  "fn": 1
+ },
+ "settled_by_both": {
+  "cases": 16,
+  "correct": 16,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 5,
+  "fp": 0,
+  "fn": 0
+ },
+ "sent_to_a_person": 1,
+ "usd": 3.84,
+ "cases": [
+  {
+   "task_id": "apache-dubbo-1d1bb26-CVE-2023-6378",
+   "truth": "not_exploitable",
+   "investigator": "code_not_reachable",
+   "refuter": "code_not_reachable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.138,
+   "note": null
+  },
+  {
+   "task_id": "apache-dubbo-218aab1-CVE-2024-7254",
+   "truth": "not_exploitable",
+   "investigator": "code_not_present",
+   "refuter": "code_not_present",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.453,
+   "note": null
+  },
+  {
+   "task_id": "caddyserver-caddy-8dc7667-CVE-2025-29785",
+   "truth": "exploitable",
+   "investigator": "vulnerable",
+   "refuter": "vulnerable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.267,
+   "note": null
+  },
+  {
+   "task_id": "fastapi-fastapi-febf6b6-CVE-2024-47874",
+   "truth": "exploitable",
+   "investigator": "vulnerable",
+   "refuter": "vulnerable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.302,
+   "note": null
+  },
+  {
+   "task_id": "gitleaks-gitleaks-f487f85-CVE-2025-22871",
+   "truth": "not_exploitable",
+   "investigator": "requires_configuration",
+   "refuter": "requires_configuration",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.225,
+   "note": null
+  },
+  {
+   "task_id": "helm-helm-b76a950-CVE-2024-25621",
+   "truth": "not_exploitable",
+   "investigator": "code_not_reachable",
+   "refuter": "code_not_reachable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.137,
+   "note": null
+  },
+  {
+   "task_id": "helm-helm-fbb24fe-CVE-2021-21334",
+   "truth": "not_exploitable",
+   "investigator": "code_not_reachable",
+   "refuter": "code_not_reachable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.139,
+   "note": null
+  },
+  {
+   "task_id": "juanfont-headscale-e172c29-CVE-2024-45338",
+   "truth": "not_exploitable",
+   "investigator": "code_not_reachable",
+   "refuter": "code_not_reachable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.212,
+   "note": null
+  },
+  {
+   "task_id": "labstack-echo-fdacff0-CVE-2020-26160",
+   "truth": "not_exploitable",
+   "investigator": "code_not_reachable",
+   "refuter": "code_not_reachable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.184,
+   "note": null
+  },
+  {
+   "task_id": "mitmproxy-mitmproxy-0ace627-CVE-2023-30861",
+   "truth": "not_exploitable",
+   "investigator": "code_not_reachable",
+   "refuter": "code_not_reachable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.132,
+   "note": null
+  },
+  {
+   "task_id": "mitmproxy-mitmproxy-3214581-CVE-2020-8927",
+   "truth": "exploitable",
+   "investigator": "uncertain",
+   "refuter": "uncertain",
+   "result": "sent to a person",
+   "correct": null,
+   "usd": 0.316,
+   "note": null
+  },
+  {
+   "task_id": "mitmproxy-mitmproxy-ab470e5-CVE-2026-27448",
+   "truth": "not_exploitable",
+   "investigator": "code_not_reachable",
+   "refuter": "code_not_reachable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.165,
+   "note": null
+  },
+  {
+   "task_id": "mitmproxy-mitmproxy-b089c5f-CVE-2025-43859",
+   "truth": "exploitable",
+   "investigator": "vulnerable",
+   "refuter": "vulnerable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.382,
+   "note": null
+  },
+  {
+   "task_id": "pallets-flask-708d62d-CVE-2023-46136",
+   "truth": "exploitable",
+   "investigator": "vulnerable",
+   "refuter": "vulnerable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.211,
+   "note": null
+  },
+  {
+   "task_id": "redisson-redisson-47f6a39-CVE-2020-25638",
+   "truth": "not_exploitable",
+   "investigator": "code_not_reachable",
+   "refuter": "code_not_reachable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.255,
+   "note": null
+  },
+  {
+   "task_id": "stretchr-testify-285adcc-CVE-2022-28948",
+   "truth": "exploitable",
+   "investigator": "vulnerable",
+   "refuter": "vulnerable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.135,
+   "note": null
+  },
+  {
+   "task_id": "zeromicro-go-zero-bae061a-CVE-2022-32149",
+   "truth": "not_exploitable",
+   "investigator": "code_not_reachable",
+   "refuter": "code_not_reachable",
+   "result": "settled",
+   "correct": true,
+   "usd": 0.191,
+   "note": null
+  }
+ ]
+}

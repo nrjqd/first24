@@ -1,0 +1,13 @@
+[Unit]
+Description=HomeHub admin page
+After=homehub-gateway.service
+
+[Service]
+EnvironmentFile=/etc/homehub/hub.env
+WorkingDirectory=/opt/homehub/admin-ui
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -p 3000
+User=homehub
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <RollingFile name="hub" fileName="/var/log/homehub/gateway.log" filePattern="/var/log/homehub/gateway-%i.log.gz">
+      <PatternLayout pattern="%d{ISO8601} %-5p [%t] %c{1} - %m%n"/>
+      <SizeBasedTriggeringPolicy size="5 MB"/>
+      <DefaultRolloverStrategy max="4"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="info"><AppenderRef ref="hub"/></Root>
+  </Loggers>
+</Configuration>
