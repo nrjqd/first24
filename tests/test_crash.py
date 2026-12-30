@@ -124,3 +124,12 @@ def test_killing_a_real_process_mid_call(store, settings, case):
     engine.run_case(store, store.claim("w2", 5), "w2", llm, FakeFeeds(), settings)
     assert llm.seen[0][:2] == ("refuter", 1)
     assert store.case(case)["outcome"]["recommendation"] == "affected" and store.verify_chain(case)["ok"]
+
+
+def test_the_worker_ends_when_the_web_process_does(tmp_path):
+    env = {**os.environ, "FIRST24_DATA": str(tmp_path), "ANTHROPIC_API_KEY": ""}
+    p = subprocess.Popen([sys.executable, "-m", "first24.worker", "--child"], cwd=ROOT, env=env, stdin=subprocess.PIPE)
+    time.sleep(2.5)
+    assert p.poll() is None  # it stays up while the pipe is open
+    p.stdin.close()
+    assert p.wait(timeout=5) == 0

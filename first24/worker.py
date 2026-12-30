@@ -17,13 +17,20 @@ from .store import Store
 THREADS = 3
 
 
+def stop_with_parent() -> None:
+    """The web process holds the other end of stdin. It closes when that process ends, however it ends."""
+    sys.stdin.buffer.read()
+    os._exit(0)
+
+
 def main() -> None:
+    if "--child" in sys.argv:
+        threading.Thread(target=stop_with_parent, daemon=True).start()
     settings = Settings()
     store = Store(settings.db_path)
     feed = Feeds(store)
     llm = Claude(settings) if settings.llm_ready else None
     name = f"w{os.getpid()}-{uuid.uuid4().hex[:4]}"
-    parent = os.getppid()
 
     def beat():
         store.kv_set("worker", {"name": name, "pid": os.getpid(), "at": time.time()})
@@ -52,8 +59,6 @@ def main() -> None:
     for n in range(THREADS):
         threading.Thread(target=cases, args=(n,), daemon=True).start()
     while True:
-        if os.name != "nt" and os.getppid() != parent:  # the web process is gone
-            sys.exit(0)
         try:
             product = store.next_scan(settings.rescan_seconds)
             if product:

@@ -35,7 +35,7 @@ class Supervisor(threading.Thread):
 
     def run(self):
         while not self.halt.is_set():
-            self.proc = subprocess.Popen([sys.executable, "-m", "first24.worker"], cwd=ROOT)
+            self.proc = subprocess.Popen([sys.executable, "-m", "first24.worker", "--child"], cwd=ROOT, stdin=subprocess.PIPE)
             while self.proc.poll() is None and not self.halt.wait(0.2):
                 pass
             if not self.halt.is_set():
