@@ -1,7 +1,7 @@
 # Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
   S[Component list] --> M[Monitor]
   K[(CISA KEV)] --> M
   O[(OSV)] --> M
