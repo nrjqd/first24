@@ -6,13 +6,13 @@
 
 ## Inspiration
 
-Since 11 September 2026, the EU Cyber Resilience Act requires anyone selling a connected product in Europe to report an actively exploited vulnerability within 24 hours. Small device makers rarely have a security team on call. They do have the source code. The question that eats those 24 hours is always the same: does this flaw really affect us?
+Since 11 September 2026, the EU Cyber Resilience Act requires manufacturers of connected products sold in Europe to report an actively exploited vulnerability within 24 hours. Small device makers rarely have a security team on call. They do have the source code. The question that eats those 24 hours is always the same: does this flaw really affect us?
 
 ## What it does
 
-First24 matches a product's component list against CISA's list of exploited vulnerabilities. For each match, an investigator agent reads the source code and decides whether the flaw can be reached. A refuter agent then tries to prove it wrong. If they disagree, a person decides. If the product is affected, a third agent drafts the early warning, the 72-hour notification and the final report, following the fields of ENISA's reporting form.
+First24 matches a product's component list against CISA's list of exploited vulnerabilities. For each match, an investigator agent reads the source code and decides whether the flaw can be reached. A refuter agent then tries to prove it wrong. If they disagree, the case goes to a person without a recommendation. If the product is affected, a third agent drafts the early warning, the 72-hour notification and the final report, following the fields of ENISA's reporting form.
 
-Every sentence in a draft carries a quote that plain code has found in the evidence. Sentences without one are removed. A person approves the exact text and files it. First24 never files anything.
+Every sentence the agent drafts carries a quote that plain code has found in the evidence. Sentences without one are removed. A person makes the decision, approves the exact text and files it. First24 never files anything.
 
 You can kill the worker in the middle of a case. A new one takes over and continues from the last finished step. On the live site this took 21 seconds.
 
@@ -44,7 +44,7 @@ EUVD identifiers, severe-incident reports, and private repositories. ENISA's pla
 
 ## Built with
 
-python, fastapi, sqlite, claude, anthropic, javascript, osv, cisa-kev
+python, fastapi, sqlite, claude, anthropic, javascript, docker
 
 ## Try it
 
@@ -55,4 +55,4 @@ python, fastapi, sqlite, claude, anthropic, javascript, osv, cisa-kev
 
 ## Third-party material
 
-CISA KEV (CC0), OSV.dev, VEX-Bench by Shi et al. (MIT), Barlow typeface (OFL 1.1), and the open-source packages listed in the README. Written in December 2026 with the help of Claude Code. The sample product is fictional.
+CISA KEV (CC0), OSV.dev, VEX-Bench by Shi et al. (MIT), Barlow typeface (OFL 1.1), and the open-source packages listed in the README. Written in December 2026 with the help of Claude Code. The sample product is fictional, and the video narration is a synthetic voice.
